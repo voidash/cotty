@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cotty-bench.org/schemas/detector_score.schema.json",
+  "title": "Cotty-Bench v2 Detector Prediction Record",
+  "type": "object",
+  "required": ["case_id", "system_id", "ai_probability"],
+  "properties": {
+    "case_id": { "type": "string", "minLength": 1 },
+    "system_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Origin system of the evaluated text (e.g. 'source', 'human_control', or a rewriter system_id)."
+    },
+    "detector_id": { "type": "string" },
+    "label": {
+      "type": ["integer", "string"],
+      "description": "Binary ground-truth label: 1/'ai' for synthetic/rewritten text, 0/'human' for verified human control."
+    },
+    "ai_probability": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "human_probability": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "verdict": { "type": "string", "enum": ["ai", "human", "mixed", "uncertain"] },
+    "confidence": { "type": ["string", "number", "null"] }
+  }
+}

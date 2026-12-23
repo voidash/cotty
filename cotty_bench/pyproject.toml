@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cotty-bench"
+version = "2.0.0"
+description = "Dual-sided open evaluation benchmark for AI detectors and text rewriters."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["benchmark", "ai-detection", "text-rewriting", "faithfulness", "calibration", "nlp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+scientific = ["numpy>=1.24", "scipy>=1.10"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+cotty-bench = "cotty_bench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cotty_bench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

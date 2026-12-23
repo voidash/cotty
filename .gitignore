@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+*.gguf
+*.safetensors
+cotty-v1/
+/data/
+runs/
+.DS_Store

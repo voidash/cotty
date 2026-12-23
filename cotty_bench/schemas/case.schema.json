@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cotty-bench.org/schemas/case.schema.json",
+  "title": "Cotty-Bench v2 Canonical Benchmark Case",
+  "type": "object",
+  "required": [
+    "case_id",
+    "v1_case_id",
+    "schema_version",
+    "split",
+    "track",
+    "origin",
+    "is_human_ground_truth",
+    "suite",
+    "canonical_domain",
+    "sub_domain",
+    "difficulty",
+    "length_bucket",
+    "word_count",
+    "source_sha256",
+    "source_text",
+    "trap_tested",
+    "constraints"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^ub_[0-9]{4,}$"
+    },
+    "v1_case_id": {
+      "type": ["string", "null"],
+      "description": "Original v1 case_id for 100% traceability, or null for new v2 cases."
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "2.0"
+    },
+    "split": {
+      "type": "string",
+      "enum": ["public", "sealed_holdout"]
+    },
+    "track": {
+      "type": "string",
+      "enum": ["rewriter_and_detector", "detector_calibration"]
+    },
+    "origin": {
+      "type": "string",
+      "enum": ["synthetic_ai_draft", "synthetic_detector_stress", "verified_external_human"]
+    },
+    "is_human_ground_truth": {
+      "type": "boolean",
+      "description": "Always false for bundled synthetic cases; true only for external verified pre-2022 human controls."
+    },
+    "suite": { "type": "string", "minLength": 1 },
+    "canonical_domain": {
+      "type": "string",
+      "enum": [
+        "academic",
+        "technical",
+        "email",
+        "social",
+        "business_finance",
+        "legal_policy",
+        "clinical_science",
+        "essay_nonfiction",
+        "creative",
+        "news_product"
+      ]
+    },
+    "sub_domain": { "type": "string", "minLength": 1 },
+    "difficulty": {
+      "type": "string",
+      "enum": ["standard", "dense", "adversarial"]
+    },
+    "length_bucket": {
+      "type": "string",
+      "enum": ["short", "medium", "long", "very_long"]
+    },
+    "word_count": { "type": "integer", "minimum": 1 },
+    "source_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "v1_source_sha256": { "type": ["string", "null"] },
+    "source_text": { "type": "string", "minLength": 1 },
+    "trap_tested": { "type": "string", "minLength": 1 },
+    "stress_archetype": { "type": "string" },
+    "v2_scrub_note": { "type": "string" },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "numbers_units",
+        "entities",
+        "polarity_cues",
+        "code_blocks",
+        "inline_code_tokens",
+        "latex_tokens",
+        "markdown_tables",
+        "urls_or_handles",
+        "citation_keys",
+        "has_greeting",
+        "has_signoff"
+      ],
+      "properties": {
+        "numbers_units": { "type": "array", "items": { "type": "string" } },
+        "entities": { "type": "array", "items": { "type": "string" } },
+        "polarity_cues": { "type": "array", "items": { "type": "string" } },
+        "code_blocks": { "type": "array", "items": { "type": "string" } },
+        "inline_code_tokens": { "type": "array", "items": { "type": "string" } },
+        "latex_tokens": { "type": "array", "items": { "type": "string" } },
+        "markdown_tables": { "type": "array", "items": { "type": "string" } },
+        "urls_or_handles": { "type": "array", "items": { "type": "string" } },
+        "citation_keys": { "type": "array", "items": { "type": "string" } },
+        "has_greeting": { "type": "boolean" },
+        "has_signoff": { "type": "boolean" },
+        "markdown_headings": { "type": "array", "items": { "type": "string" } },
+        "markdown_list_items": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "expected_invariants": {
+      "type": "object",
+      "properties": {
+        "number_bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["entity", "number"],
+            "properties": {
+              "entity": { "type": "string" },
+              "number": { "type": "string" },
+              "unit": { "type": "string" }
+            }
+          }
+        },
+        "polarity_assertions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["target", "polarity", "cues"],
+            "properties": {
+              "target": { "type": "string" },
+              "polarity": { "type": "string", "enum": ["negative", "positive", "increase", "decrease", "prohibition"] },
+              "cues": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "directional_relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["agent", "relation", "patient"],
+            "properties": {
+              "agent": { "type": "string" },
+              "relation": { "type": "string" },
+              "patient": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

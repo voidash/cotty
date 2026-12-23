@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cotty-bench.org/schemas/rewriter_output.schema.json",
+  "title": "Cotty-Bench v2 Rewriter Output Record",
+  "type": "object",
+  "required": ["case_id", "output_text"],
+  "properties": {
+    "case_id": { "type": "string", "minLength": 1 },
+    "system_id": { "type": "string", "minLength": 1 },
+    "output_text": { "type": "string" },
+    "latency_ms": { "type": ["number", "null"], "minimum": 0 },
+    "metadata": { "type": "object" }
+  }
+}

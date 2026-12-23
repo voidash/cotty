@@ -1,0 +1,181 @@
+{
+  "benchmark": "Cotty-Bench",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "total_cases": 400,
+  "public_file": "data/cotty_bench_public_v2.jsonl",
+  "public_sha256": "2544d3d5694da6a5bee182b64a2ae1b264950750e6306ca5c81ccb68fef6df08",
+  "sealed_sha256": "5838da16e26460373f91c6e985c10f3dfb2a1b326b12ca58cf6d9ae72435eec2",
+  "sealed_published": false,
+  "v1_provenance": {
+    "public_v1_sha256": "56a22edab0f7eb479beec6b01801bd808267e77237c39c283e6d26ff690af5ca",
+    "sealed_v1_sha256": "bdf4cac95b8e933152fec2d4f139f4a42afdc88709d6e4faff2cfadf01ecbdba",
+    "public_v1_count": 239,
+    "sealed_v1_count": 77
+  },
+  "canonical_domains": [
+    "academic",
+    "technical",
+    "email",
+    "social",
+    "business_finance",
+    "legal_policy",
+    "clinical_science",
+    "essay_nonfiction",
+    "creative",
+    "news_product"
+  ],
+  "public": {
+    "count": 302,
+    "v1_preserved": 239,
+    "v2_added": 63,
+    "by_canonical_domain": {
+      "academic": 42,
+      "business_finance": 23,
+      "clinical_science": 24,
+      "creative": 7,
+      "email": 41,
+      "essay_nonfiction": 18,
+      "legal_policy": 24,
+      "news_product": 21,
+      "social": 47,
+      "technical": 55
+    },
+    "by_length_bucket": {
+      "long": 26,
+      "medium": 208,
+      "short": 58,
+      "very_long": 10
+    },
+    "by_difficulty": {
+      "adversarial": 104,
+      "dense": 74,
+      "standard": 124
+    },
+    "by_suite": {
+      "adversarial_claude": 14,
+      "adversarial_v1": 9,
+      "adversarial_v2": 9,
+      "adversarial_v3_tracks": 27,
+      "adversarial_v4_general": 30,
+      "adversarial_v5_hardcore": 15,
+      "adversarial_v7_edge_gates": 12,
+      "confirmation_80": 60,
+      "longdoc_v1": 2,
+      "multimodel_v1": 11,
+      "papers_v1": 5,
+      "production_v6_launch": 18,
+      "v2_detector_calibration_stress": 12,
+      "v2_longform_multisection": 12,
+      "v2_number_binding_traps": 12,
+      "v2_polarity_role_traps": 15,
+      "v2_structured_code_latex_tables": 12,
+      "vertical_blogs": 9,
+      "vertical_emails": 9,
+      "vertical_social": 9
+    },
+    "by_track": {
+      "detector_calibration": 12,
+      "rewriter_and_detector": 290
+    },
+    "by_origin": {
+      "synthetic_ai_draft": 290,
+      "synthetic_detector_stress": 12
+    },
+    "word_count_stats": {
+      "min": 22,
+      "median": 119,
+      "mean": 156.6,
+      "max": 966
+    },
+    "structural_coverage": {
+      "has_numbers": 283,
+      "dense_numbers_ge5": 183,
+      "has_code_blocks": 8,
+      "has_inline_code": 31,
+      "has_latex": 16,
+      "has_markdown_tables": 11,
+      "has_citations": 17,
+      "has_polarity_cues": 260,
+      "has_expected_invariants": 51,
+      "has_greeting_or_signoff": 38,
+      "has_urls_or_handles": 24
+    }
+  },
+  "sealed_holdout_summary": {
+    "count": 98,
+    "v1_preserved": 77,
+    "v2_added": 21,
+    "by_canonical_domain": {
+      "academic": 18,
+      "business_finance": 10,
+      "clinical_science": 5,
+      "creative": 1,
+      "email": 15,
+      "essay_nonfiction": 3,
+      "legal_policy": 7,
+      "news_product": 10,
+      "social": 15,
+      "technical": 14
+    },
+    "by_length_bucket": {
+      "long": 11,
+      "medium": 65,
+      "short": 20,
+      "very_long": 2
+    },
+    "by_difficulty": {
+      "adversarial": 34,
+      "dense": 26,
+      "standard": 38
+    },
+    "by_suite": {
+      "adversarial_claude": 4,
+      "adversarial_v1": 3,
+      "adversarial_v2": 3,
+      "adversarial_v3_tracks": 9,
+      "adversarial_v4_general": 10,
+      "adversarial_v5_hardcore": 5,
+      "adversarial_v7_edge_gates": 4,
+      "confirmation_80": 20,
+      "multimodel_v1": 3,
+      "papers_v1": 1,
+      "production_v6_launch": 6,
+      "v2_detector_calibration_stress": 4,
+      "v2_longform_multisection": 4,
+      "v2_number_binding_traps": 4,
+      "v2_polarity_role_traps": 5,
+      "v2_structured_code_latex_tables": 4,
+      "vertical_blogs": 3,
+      "vertical_emails": 3,
+      "vertical_social": 3
+    },
+    "by_track": {
+      "detector_calibration": 4,
+      "rewriter_and_detector": 94
+    },
+    "by_origin": {
+      "synthetic_ai_draft": 94,
+      "synthetic_detector_stress": 4
+    },
+    "word_count_stats": {
+      "min": 31,
+      "median": 112,
+      "mean": 149.8,
+      "max": 622
+    },
+    "structural_coverage": {
+      "has_numbers": 91,
+      "dense_numbers_ge5": 63,
+      "has_code_blocks": 3,
+      "has_inline_code": 6,
+      "has_latex": 3,
+      "has_markdown_tables": 3,
+      "has_citations": 3,
+      "has_polarity_cues": 82,
+      "has_expected_invariants": 17,
+      "has_greeting_or_signoff": 16,
+      "has_urls_or_handles": 8
+    }
+  }
+}
